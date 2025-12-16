@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <title>⬢ Resume Project | TacticDev</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Resume a paused TacticDev demo and move your project forward." />
+
+  <link rel="icon" href="/assets/icon-transparent-Photoroom.png" sizes="any" />
+  <meta name="theme-color" content="#00e5ff"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --td-bg-card:#11111a;
+      --td-border-dim:#1e293b;
+      --td-text-main:#f9fafb;
+    }
+    body{
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--td-text-main);
+      margin:0;
+    }
+    .td-container{ max-width:960px; }
+    .td-card{ background:var(--td-bg-card); border:1px solid var(--td-border-dim); }
+    .td-pill{
+      border-radius:9999px;
+      border:1px solid rgba(249,115,22,.35);
+      background: linear-gradient(90deg, rgba(15,23,42,.9), rgba(15,23,42,.6));
+    }
+  </style>
+</head>
+
+<body class="min-h-full flex flex-col">
+
+  <header class="border-b border-slate-800/80 bg-black/40 backdrop-blur">
+    <div class="mx-auto td-container px-4 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3" aria-label="TacticDev Home">
+
+        <!-- Logo: use tacticdev.com hosted asset so this page works anywhere -->
+        <div
+          class="h-8 w-8 rounded-xl border border-orange-500/60
+                 bg-gradient-to-br from-orange-500/80 via-orange-400/40 to-transparent
+                 flex items-center justify-center
+                 shadow-lg shadow-orange-500/30 overflow-hidden">
+          <img
+            src="https://tacticdev.com/assets/tacticdev.png"
+            alt="TacticDev"
+            class="h-5 w-5 object-contain"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <span class="text-sm font-semibold tracking-[0.18em] uppercase text-slate-200">
+          TACTICDEV
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="px-4">
+      <div class="mx-auto td-container py-14 sm:py-18">
+
+        <div class="inline-flex items-center gap-2 td-pill px-3 py-1.5 mb-6 text-[11px] text-slate-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-orange-400"></span>
+          Demo follow-up request
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-50">
+          Resume Your Project
+        </h1>
+
+        <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-xl">
+          You’re here because you viewed a TacticDev demo that’s currently on hold. Demos are staging environments, not free deployments.
+        </p>
+
+        <div class="mt-8 grid md:grid-cols-[1.1fr,0.9fr] gap-6 items-start">
+
+          <!-- Form -->
+          <div class="td-card rounded-2xl p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-100 mb-3">
+              Resume request
+            </h2>
+
+            <form id="resumeForm" class="space-y-3 text-sm" method="POST" action="/api/demo-resume">
+              <input type="hidden" name="context" id="contextInput" value="demo-hold" />
+              <input type="hidden" name="ref" id="refInput" value="" />
+              <input type="hidden" name="site" id="siteInput" value="" />
+              <!-- Human title derived from site/ref -->
+              <input type="hidden" name="site_title" id="siteTitleInput" value="" />
+
+              <div>
+                <label class="block text-xs font-medium text-slate-200 mb-1" for="name">Name</label>
+                <input id="name" required name="name"
+                  class="w-full rounded-lg bg-black/60 border border-slate-700 px-3 py-2 text-slate-100 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-200 mb-1" for="email">Email</label>
+                <input id="email" required type="email" name="email"
+                  class="w-full rounded-lg bg-black/60 border border-slate-700 px-3 py-2 text-slate-100 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-200 mb-1" for="role">Company or role</label>
+                <input id="role" name="role"
+                  class="w-full rounded-lg bg-black/60 border border-slate-700 px-3 py-2 text-slate-100 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-200 mb-1" for="message">
+                  What do you want to move forward with?
+                </label>
+                <textarea id="message" rows="4" name="message"
+                  placeholder="One or two sentences is perfect."
+                  class="w-full rounded-lg bg-black/60 border border-slate-700 px-3 py-2 text-slate-100 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500"></textarea>
+              </div>
+
+              <button type="submit"
+                class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-orange-500 hover:bg-orange-400 text-black shadow-lg shadow-orange-500/40 transition">
+                Send and resume
+              </button>
+
+              <p id="statusMsg" class="text-xs text-slate-400 hidden"></p>
+            </form>
+          </div>
+
+          <!-- Context -->
+          <aside class="td-card rounded-2xl p-5 text-sm text-slate-300">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-100 mb-3">
+              Captured context
+            </h3>
+
+            <div class="space-y-2 text-[13px]">
+              <div class="flex justify-between gap-3">
+                <span class="text-slate-400">Demo URL</span>
+                <span id="demoUrl" class="text-slate-300 truncate max-w-[240px] text-right"></span>
+              </div>
+
+              <div class="flex justify-between gap-3">
+                <span class="text-slate-400">Demo site</span>
+                <!-- This is the HUMAN TITLE now -->
+                <span id="demoSite" class="text-slate-300 truncate max-w-[240px] text-right"></span>
+              </div>
+
+              <div class="flex justify-between gap-3">
+                <span class="text-slate-400">Status</span>
+                <span class="text-slate-300">On hold</span>
+              </div>
+            </div>
+
+            <div class="mt-5 border-t border-slate-800 pt-4">
+              <a href="/#book"
+                class="inline-flex w-full items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold bg-orange-500 hover:bg-orange-400 text-black shadow-lg shadow-orange-500/40 transition">
+                Book 30 minutes
+              </a>
+              <p class="mt-2 text-[11px] text-slate-400">
+                If you want to talk it through instead of typing.
+              </p>
+            </div>
+
+            <div class="mt-4 text-[11px] text-slate-500">
+              Support: <a class="text-orange-300 hover:text-orange-200" href="mailto:support@tacticdev.com">support@tacticdev.com</a><br />
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-900/80 bg-black/70">
+    <div class="mx-auto td-container px-4 py-4 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <div>&copy; <span id="year"></span> TacticDev</div>
+      <div class="flex gap-2 flex-wrap">
+        <a href="/privacy.html" class="hover:text-orange-300">Privacy</a>
+        <span>·</span>
+        <a href="mailto:support@tacticdev.com" class="hover:text-orange-300">support@tacticdev.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function safeText(v){ return (v && String(v).trim()) ? String(v).trim() : ""; }
+
+    function titleCaseWords(s){
+      return String(s || "")
+        .replace(/[_\-]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(" ")
+        .filter(Boolean)
+        .map(w => w.length <= 2 ? w.toUpperCase() : (w[0].toUpperCase() + w.slice(1).toLowerCase()))
+        .join(" ");
+    }
+
+    function extractHostFromRef(ref){
+      const r = safeText(ref);
+      if (!r) return "";
+      try{
+        // Handles http(s)://, etc
+        const u = new URL(r);
+        return u.hostname || "";
+      }catch(_e){
+        // file:///... or bare strings
+        if (r.startsWith("file:")) return "";
+        // Maybe they passed a bare domain
+        if (/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(r)) return r;
+        return "";
+      }
+    }
+
+    function deriveTitleFromHost(host){
+      let h = safeText(host);
+      if (!h) return "";
+      h = h.replace(/^www\./i, "");
+
+      // If subdomain exists, prefer the registrable-ish label as brand seed
+      // (simple heuristic: take the 2nd-to-last label, or last meaningful label)
+      const parts = h.split(".").filter(Boolean);
+      if (parts.length >= 2) {
+        const seed = parts[parts.length - 2]; // "example" from example.com
+        // If seed is something generic like "site" or "web", fall back to first label
+        const generic = new Set(["site","web","app","demo","staging","preview","dev","prod","beta","alpha"]);
+        const pick = generic.has(seed.toLowerCase()) && parts[0] ? parts[0] : seed;
+        return titleCaseWords(pick);
+      }
+      return titleCaseWords(h);
+    }
+
+    function deriveTitleFromFileRef(ref){
+      const r = safeText(ref);
+      if (!r || !r.startsWith("file:")) return "";
+      try{
+        const decoded = decodeURIComponent(r);
+        const tail = decoded.split("/").filter(Boolean).pop() || "Local Demo";
+        const noExt = tail.replace(/\.[a-z0-9]+$/i, "");
+        return titleCaseWords(noExt) || "Local Demo Environment";
+      }catch(_e){
+        return "Local Demo Environment";
+      }
+    }
+
+    function computeDemoSiteTitle(siteParam, refParam){
+      // If caller provided a human-friendly title explicitly, honor it
+      // (you can add &site_title=Foo if you ever want)
+      // Otherwise derive:
+      const site = safeText(siteParam);
+      const ref = safeText(refParam);
+
+      // 1) If site is a hostname, make it a clean title
+      if (site) {
+        const t = deriveTitleFromHost(site);
+        if (t) return t + " Demo";
+      }
+
+      // 2) If ref is a URL, derive from hostname
+      const hostFromRef = extractHostFromRef(ref);
+      if (hostFromRef) {
+        const t = deriveTitleFromHost(hostFromRef);
+        if (t) return t + " Demo";
+      }
+
+      // 3) If ref is file://, derive from filename
+      const fileTitle = deriveTitleFromFileRef(ref);
+      if (fileTitle) return fileTitle + " Demo";
+
+      return "Unnamed Demo Environment";
+    }
+
+    // Read params coming from the demo hold page:
+    // ?context=demo-hold&site=example.com&ref=https%3A%2F%2Fexample.com%2Fdemo
+    (function hydrateFromLink(){
+      try{
+        const params = new URLSearchParams(window.location.search);
+
+        const context = params.get("context") || "demo-hold";
+        const site = params.get("site") || "";
+        const ref = params.get("ref") || params.get("demo") || "";
+        const explicitTitle = params.get("site_title") || "";
+
+        const computedTitle = explicitTitle.trim()
+          ? explicitTitle.trim()
+          : computeDemoSiteTitle(site, ref);
+
+        // Hidden inputs to send to your backend/email handler
+        document.getElementById("contextInput").value = context;
+        document.getElementById("siteInput").value = site || extractHostFromRef(ref) || "";
+        document.getElementById("refInput").value = ref;
+        document.getElementById("siteTitleInput").value = computedTitle;
+
+        // Side panel
+        document.getElementById("demoUrl").textContent = safeText(ref) || "Not provided";
+        const demoSiteEl = document.getElementById("demoSite");
+        demoSiteEl.textContent = computedTitle;
+
+        // Tooltip shows the raw host (if any) for you, without cluttering the UI
+        const rawHost = site || extractHostFromRef(ref) || "";
+        if (rawHost) demoSiteEl.title = rawHost;
+
+        // Optional prefill of message if provided by hold page
+        const msg = params.get("msg");
+        if (msg) {
+          const textarea = document.getElementById("message");
+          if (textarea && !textarea.value) textarea.value = msg;
+        }
+      }catch(e){}
+    })();
+
+    // AJAX submit so it sends email without navigating away
+    (function bindSubmit(){
+      const form = document.getElementById("resumeForm");
+      const status = document.getElementById("statusMsg");
+      if (!form || !status) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        status.classList.remove("hidden");
+        status.textContent = "Sending…";
+
+        try{
+          const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+          if (!res.ok) throw new Error("send failed");
+          status.textContent = "Request sent. We’ll follow up shortly.";
+          form.reset();
+
+          // Re-hydrate the hidden fields after reset
+          const params = new URLSearchParams(window.location.search);
+          const site = params.get("site") || "";
+          const ref = params.get("ref") || params.get("demo") || "";
+          const explicitTitle = params.get("site_title") || "";
+          const computedTitle = explicitTitle.trim()
+            ? explicitTitle.trim()
+            : computeDemoSiteTitle(site, ref);
+
+          document.getElementById("contextInput").value = params.get("context") || "demo-hold";
+          document.getElementById("siteInput").value = site || extractHostFromRef(ref) || "";
+          document.getElementById("refInput").value = ref;
+          document.getElementById("siteTitleInput").value = computedTitle;
+        }catch(err){
+          status.textContent = "Send failed. Email support@tacticdev.com.";
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

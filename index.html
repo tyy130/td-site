@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TacticDev — Local AI Hubs for High Risk Workflows</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TacticDev builds private, verifiable local AI hubs for compliance heavy workflows. Current showcase: Construction RFI and Submittal Assistant." />
+
+  <!-- Canonical & SEO -->
+  <link rel="canonical" href="https://tacticdev.com/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="TacticDev" />
+  <meta name="keywords" content="local AI, private AI, compliance AI, construction AI, RFI automation, submittal review, on-premise AI, verifiable AI" />
+  
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tacticdev.com/" />
+  <meta property="og:title" content="TacticDev — Local AI Hubs for High Risk Workflows" />
+  <meta property="og:description" content="Private, verifiable AI hubs for construction, legal, and compliance-heavy industries. On-prem or hybrid. Human approval stays in the loop." />
+  <meta property="og:image" content="https://tacticdev.com/assets/og-image.png" />
+  <meta property="og:site_name" content="TacticDev" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TacticDev — Local AI Hubs for High Risk Workflows" />
+  <meta name="twitter:description" content="Private, verifiable AI hubs for compliance-heavy industries." />
+  <meta name="twitter:image" content="https://tacticdev.com/assets/og-image.png" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/assets/icon-transparent-Photoroom.png" sizes="any" />
+  <link rel="apple-touch-icon" href="/assets/icon-transparent-Photoroom.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#f97316"/>
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TacticDev",
+    "url": "https://tacticdev.com",
+    "logo": "https://tacticdev.com/assets/tacticdev.png",
+    "description": "TacticDev builds private, verifiable local AI hubs for compliance-heavy workflows.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-844-444-0443",
+      "contactType": "sales",
+      "email": "hello@tacticdev.com"
+    },
+    "sameAs": []
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TacticDev AI Hub",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Linux, Windows Server",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Contact for pricing"
+    },
+    "description": "Local AI hub for construction RFI and submittal automation with verification and audit trails."
+  }
+  </script>
+
+  <!-- RSS Feed for Status Updates -->
+  <link rel="alternate" type="application/rss+xml" title="TacticDev Status Updates" href="/api/status-feed.php" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg0:#050509;
+      --bg1:#0a0a12;
+      --card:#11111a;
+      --card2:#1a1a24;
+      --border:#1e293b;
+      --border2:#334155;
+      --text:#f9fafb;
+      --muted:#9ca3af;
+      --accent:#f97316;
+      --accent2:#fb923c;
+      --shadow: rgba(0,0,0,.45);
+      --radius: 18px;
+      --container: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    a:hover{color:var(--accent2)}
+    .wrap{min-height:100%; display:flex; flex-direction:column}
+
+    .container{
+      max-width:var(--container);
+      margin:0 auto;
+      padding:0 18px;
+    }
+
+    /* NAV */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      border-bottom:1px solid rgba(30,41,59,.8);
+      background: rgba(0,0,0,.42);
+      backdrop-filter: blur(10px);
+    }
+    .navbar{
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 210px;
+    }
+    .brand-badge{
+      height:34px;
+      width:34px;
+      border-radius:14px;
+      border:1px solid rgba(249,115,22,.55);
+      background: radial-gradient(circle at 30% 20%, rgba(249,115,22,.65), rgba(249,115,22,.18) 45%, rgba(0,0,0,.0) 70%);
+      box-shadow: 0 14px 34px rgba(249,115,22,.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .brand-badge img{
+      width:18px;
+      height:18px;
+      object-fit:contain;
+      display:block;
+    }
+    .brand-name{
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-weight:700;
+      color:rgba(226,232,240,.92);
+      white-space:nowrap;
+    }
+
+    .navlinks{
+      display:none;
+      align-items:center;
+      gap:22px;
+      color:rgba(203,213,225,.92);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .navlinks a{
+      opacity:.92;
+    }
+    .navlinks a:hover{
+      opacity:1;
+    }
+
+    .navright{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:flex-end;
+      min-width: 240px;
+    }
+
+    .link-small{
+      font-size:12px;
+      color:rgba(203,213,225,.9);
+      font-weight:600;
+    }
+
+    .btn{
+      border:1px solid rgba(51,65,85,.9);
+      background: rgba(0,0,0,.25);
+      color:rgba(226,232,240,.92);
+      padding:10px 14px;
+      border-radius:14px;
+      font-size:12px;
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      cursor:pointer;
+      transition: all .16s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      border-color: rgba(249,115,22,.55);
+      color: rgba(253,230,138,.95);
+      transform: translateY(-1px);
+    }
+    .btn.solid{
+      background: var(--accent);
+      border-color: transparent;
+      color: #09090b;
+      box-shadow: 0 18px 40px rgba(249,115,22,.22);
+    }
+    .btn.solid:hover{
+      background: var(--accent2);
+      color:#09090b;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    /* More dropdown */
+    details.more{
+      position:relative;
+    }
+    details.more summary{
+      list-style:none;
+      cursor:pointer;
+    }
+    details.more summary::-webkit-details-marker{display:none}
+    .more-menu{
+      position:absolute;
+      right:0;
+      top: calc(100% + 10px);
+      width: 220px;
+      border-radius: 16px;
+      background: rgba(10,10,18,.92);
+      border: 1px solid rgba(51,65,85,.85);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      overflow:hidden;
+    }
+    .more-menu a{
+      display:block;
+      padding:12px 14px;
+      font-size:13px;
+      font-weight:700;
+      color: rgba(226,232,240,.92);
+      border-top: 1px solid rgba(30,41,59,.55);
+    }
+    .more-menu a:first-child{border-top:none}
+    .more-menu a:hover{
+      background: rgba(249,115,22,.10);
+      color: rgba(253,230,138,.95);
+    }
+
+    @media (min-width: 900px){
+      .navlinks{display:flex;}
+    }
+
+    /* SECTIONS */
+    .section{
+      padding: 70px 0;
+      border-top: 1px solid rgba(15,23,42,.55);
+    }
+    .section:first-of-type{
+      border-top:none;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(249,115,22,.35);
+      background: linear-gradient(90deg, rgba(15,23,42,.86), rgba(15,23,42,.55));
+      color: rgba(203,213,225,.95);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot{
+      width:7px;height:7px;border-radius:999px;background: rgba(249,115,22,.95);
+      box-shadow: 0 0 18px rgba(249,115,22,.55);
+    }
+
+    h1{
+      margin: 16px 0 0;
+      font-size: clamp(34px, 4.2vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    h2{
+      margin:0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+    p{
+      margin: 12px 0 0;
+      color: rgba(203,213,225,.92);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items:center;
+      margin-top: 18px;
+    }
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: rgba(17,17,26,.92);
+      border: 1px solid rgba(30,41,59,.85);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 28px 70px rgba(0,0,0,.35);
+      transition: all .16s ease;
+    }
+    .card:hover{
+      border-color: rgba(51,65,85,.95);
+      background: rgba(26,26,36,.92);
+      transform: translateY(-1px);
+    }
+
+    .cta-row{
+      display:flex;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .mini{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      color: rgba(203,213,225,.9);
+      font-size: 12px;
+    }
+    .mini .item{
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .mini .item .dot{ margin-top:6px; width:6px; height:6px; box-shadow:none;}
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 980px){
+      .grid3{grid-template-columns:1fr;}
+    }
+
+    .kicker{
+      color: rgba(148,163,184,.9);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* CAL */
+    .cal-wrap{
+      margin-top: 18px;
+    }
+
+    .cal-shell{
+      width: 100%;
+      border: 1px solid rgba(30,41,59,.85);
+      border-radius: 18px;
+      overflow: hidden; /* no outer scroll */
+      background: rgba(0,0,0,.30);
+      box-shadow: 0 26px 70px rgba(0,0,0,.45);
+    }
+
+    /* Inline Cal container (replaces iframe) */
+    .cal-inline{
+      width: 100%;
+      min-height: clamp(720px, 72vh, 860px);
+    }
+    @media (max-width: 900px){
+      .cal-inline{ min-height: 980px; }
+    }
+
+    .cal-meta{
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(148,163,184,.9);
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer{
+      border-top: 1px solid rgba(15,23,42,.65);
+      background: rgba(0,0,0,.55);
+      padding: 16px 0;
+      color: rgba(148,163,184,.9);
+      font-size: 12px;
+    }
+    .foot{
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .foot a{color: rgba(148,163,184,.95)}
+    .foot a:hover{color: rgba(253,230,138,.95)}
+    
+    /* Live Status Indicator */
+    .status-link{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(34,197,94,.08);
+      border: 1px solid rgba(34,197,94,.25);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(34,197,94,.95);
+      transition: all .16s ease;
+    }
+    .status-link:hover{
+      background: rgba(34,197,94,.15);
+      color: #22c55e;
+    }
+    .status-link .dot{
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34,197,94,.6);
+      animation: pulse-status 2s ease-in-out infinite;
+    }
+    .status-link.degraded{
+      background: rgba(234,179,8,.08);
+      border-color: rgba(234,179,8,.25);
+      color: rgba(234,179,8,.95);
+    }
+    .status-link.degraded .dot{
+      background: #eab308;
+      box-shadow: 0 0 8px rgba(234,179,8,.6);
+    }
+    .status-link.down{
+      background: rgba(239,68,68,.08);
+      border-color: rgba(239,68,68,.25);
+      color: rgba(239,68,68,.95);
+    }
+    .status-link.down .dot{
+      background: #ef4444;
+      box-shadow: 0 0 8px rgba(239,68,68,.6);
+      animation: pulse-error 1s ease-in-out infinite;
+    }
+    @keyframes pulse-status{
+      0%,100%{ opacity:1; transform:scale(1); }
+      50%{ opacity:.7; transform:scale(1.15); }
+    }
+    @keyframes pulse-error{
+      0%,100%{ opacity:1; }
+      50%{ opacity:.5; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container navbar">
+      <a class="brand" href="/" aria-label="TacticDev home">
+        <div class="brand-badge">
+          <img src="/assets/tacticdev.png" alt="TacticDev icon">
+        </div>
+        <div class="brand-name">TACTICDEV</div>
+      </a>
+
+      <nav class="navlinks" aria-label="primary">
+        <a href="#platform">Platform</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#partners">For MSPs</a>
+        <a href="#faq">FAQ</a>
+        <a href="/status.html" class="status-link" id="nav-status" title="System Status">
+          <span class="dot"></span>
+          <span id="status-label">All Systems OK</span>
+        </a>
+      </nav>
+
+      <div class="navright">
+        <a class="link-small" href="#book">Book a call</a>
+
+        <details class="more">
+          <summary class="btn" aria-label="More">More</summary>
+          <div class="more-menu" role="menu">
+            <a href="/products/index.html" role="menuitem">Products</a>
+            <a href="/support.html" role="menuitem">Support</a>
+            <a href="/privacy.html" role="menuitem">Privacy</a>
+          </div>
+        </details>
+
+        <a class="btn solid" href="#book">Book a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="section">
+      <div class="container">
+        <span class="pill"><span class="dot"></span>Local AI hubs for high risk workflows</span>
+        <div class="hero-grid">
+          <div>
+            <h1>Automate expensive manual audits with local AI you can verify and audit.</h1>
+            <p>
+              TacticDev builds private AI hubs for construction, legal, and other compliance heavy industries where mistakes are expensive.
+              Our current showcase is a Construction RFI and Submittal Assistant, but the hub is designed to power multiple workflow modules.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn solid" href="#book">Book a call</a>
+              <a class="btn" href="#showcase">See what we are showcasing</a>
+            </div>
+
+            <div class="mini">
+              <div class="item"><span class="dot"></span><div>On prem or hybrid models, not a public SaaS silo.</div></div>
+              <div class="item"><span class="dot"></span><div>Verification and audit trail built in, ready for compliance.</div></div>
+            </div>
+          </div>
+
+          <!-- Simple hero card -->
+          <div class="card" aria-label="audit preview">
+            <div class="kicker">Audit preview</div>
+            <p style="margin-top:0">
+              Evidence linked outputs. Deterministic checks. Human approval stays in the loop.
+            </p>
+            <div style="margin-top:14px; display:grid; gap:10px;">
+              <div class="card" style="padding:14px;">
+                <div class="kicker">Source doc</div>
+                <p style="margin-top:0">Extract parameters: strength, coating, rating. Evidence links: page + snippet.</p>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="kicker">Submission</div>
+                <p style="margin-top:0">Matches: 2. Warnings: 1. Conflicts: 1. Draft response ready.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM -->
+    <section id="platform" class="section">
+      <div class="container">
+        <h2>The TacticDev local AI hub</h2>
+        <p>
+          A small, opinionated stack that runs locally or in private environments, wraps AI with retrieval and verification, and exposes workflows as simple tools your team can use.
+        </p>
+
+        <div class="grid3">
+          <div class="card">
+            <div class="kicker">Local and hybrid models</div>
+            <p style="margin-top:0">Run open models on prem, private servers, or secure clouds. Hybrid routing only when your policies allow it.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Edge RAG over your docs</div>
+            <p style="margin-top:0">Search specs, contracts, policies, and drawings with retrieval tuned per workflow, not generic chat.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Verification and audit log</div>
+            <p style="margin-top:0">Secondary checks and deterministic rules catch bad outputs before they reach the real world.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <h2>Current showcase: Construction RFI and Submittal Assistant</h2>
+        <p>
+          High volume, high stakes, and painfully repetitive. The hub is broader. This is the first module we are showing publicly.
+        </p>
+
+        <div class="grid3" style="grid-template-columns: 1.25fr 1fr 1fr;">
+          <div class="card">
+            <div class="kicker">What it checks</div>
+            <p style="margin-top:0">Material properties, fire ratings, coatings, compliance rules, drawing conflicts, spec section alignment.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Output you can sign</div>
+            <p style="margin-top:0">Draft approve or reject with evidence, suggested vendor response text, structured audit log.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">How teams use it</div>
+            <p style="margin-top:0">Load docs once, drop new packages as they arrive, review drafts, approve inside your existing tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners" class="section">
+      <div class="container">
+        <h2>For MSPs and IT providers</h2>
+        <p>
+          Offer private AI to compliance heavy clients without building the stack from scratch. You own delivery. We keep the core hub sharp and upgradeable.
+        </p>
+
+        <div class="grid3">
+          <div class="card">
+            <div class="kicker">White label</div>
+            <p style="margin-top:0">Brand the hub as your own, hosted on your infrastructure or your client’s hardware.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Multi tenant ready</div>
+            <p style="margin-top:0">Isolated environments per client, with usage metrics you can turn into simple monthly pricing.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Ongoing services</div>
+            <p style="margin-top:0">You own support and change management. TacticDev focuses on the workflow logic and platform integrity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <h2>Common questions</h2>
+
+        <div class="grid3" style="grid-template-columns:1fr 1fr; margin-top:16px;">
+          <div class="card">
+            <div class="kicker">Does this replace my team</div>
+            <p style="margin-top:0">No. The hub drafts structured first pass review. A human signs off. That is the point for safety.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Can it run fully offline</div>
+            <p style="margin-top:0">Yes. Local models and storage by default. Hybrid calls are optional and policy controlled.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">What about liability and guarantees</div>
+            <p style="margin-top:0">Early deployments focus on transparency and verification. Stronger guarantees come after evidence and outcomes.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">How fast can we pilot</div>
+            <p style="margin-top:0">One workflow, one team, one outcome. Expand modules once value is proven.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK -->
+    <section id="book" class="section">
+      <div class="container">
+        <h2 style="text-align:center">Start a sprint</h2>
+        <p style="text-align:center; max-width:720px; margin:10px auto 0;">
+          Book 30 minutes. We map the smallest version that ships, then agree on a tight outcome.
+        </p>
+
+        <div class="cal-wrap">
+          <div class="cal-shell">
+            <div id="cal-inline" class="cal-inline" aria-label="Cal booking"></div>
+
+            <noscript>
+              <div style="padding:14px; color:rgba(203,213,225,.92); font-size:13px;">
+                JavaScript is required to load the scheduler.
+                <a class="btn solid" style="margin-left:10px;" href="https://cal.com/tacticdev/30min" target="_blank" rel="noopener">
+                  Open booking page
+                </a>
+              </div>
+            </noscript>
+          </div>
+
+          <div class="cal-meta">
+            <div>Prefer email: <a href="mailto:hello@tacticdev.com">hello@tacticdev.com</a></div>
+            <div>Or call <a href="tel:18444440443">844-444-0443</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> TacticDev • Part of SecLevelAlpha</div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+        <a href="/status.html">Status</a>
+        <a href="/products/index.html">Products</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:hello@tacticdev.com">hello@tacticdev.com</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Close the More dropdown if you click outside
+  document.addEventListener("click", (e) => {
+    const open = document.querySelector("details.more[open]");
+    if (!open) return;
+    if (!open.contains(e.target)) open.removeAttribute("open");
+  });
+
+  // Live Status Check
+  (async function checkStatus() {
+    try {
+      const res = await fetch('/api/health.php');
+      if (res.ok) {
+        const data = await res.json();
+        const statusEl = document.getElementById('nav-status');
+        const labelEl = document.getElementById('status-label');
+        
+        if (data.status === 'healthy') {
+          statusEl.className = 'status-link';
+          labelEl.textContent = 'All Systems OK';
+        } else if (data.status === 'degraded') {
+          statusEl.className = 'status-link degraded';
+          labelEl.textContent = 'Degraded';
+        } else {
+          statusEl.className = 'status-link down';
+          labelEl.textContent = 'Issues';
+        }
+      }
+    } catch (e) {
+      // Silent fail - status indicator remains in default state
+    }
+  })();
+
+  // Service Worker Registration
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then((registration) => {
+          console.log('[SW] Registered:', registration.scope);
+        })
+        .catch((error) => {
+          console.log('[SW] Registration failed:', error);
+        });
+    });
+  }
+
+  // Cal inline embed (more reliable than a raw iframe)
+  (function () {
+    const target = document.getElementById("cal-inline");
+    if (!target) return;
+
+    const s = document.createElement("script");
+    s.src = "https://cal.com/embed.js";
+    s.async = true;
+
+    // Fallback if embed fails to load or Cal API isn't available
+    const fallbackTimeout = setTimeout(() => {
+      if (!window.Cal) {
+        target.innerHTML = `<div style="padding:12px 0;"><a class="btn solid" href="https://cal.com/tacticdev/30min" target="_blank" rel="noopener">Book a call</a></div>`;
+      }
+    }, 3000);
+
+    s.onload = function () {
+      clearTimeout(fallbackTimeout);
+      if (!window.Cal) {
+        // If the script loaded but Cal is not available, show fallback
+        target.innerHTML = `<div style="padding:12px 0;"><a class="btn solid" href="https://cal.com/tacticdev/30min" target="_blank" rel="noopener">Book a call</a></div>`;
+        return;
+      }
+
+      try {
+        window.Cal("init", { origin: "https://cal.com" });
+        window.Cal("inline", {
+          elementOrSelector: "#cal-inline",
+          calLink: "tacticdev/30min",
+        });
+
+        window.Cal("ui", {
+          styles: { branding: { brandColor: "#f97316" } },
+          hideEventTypeDetails: false
+        });
+      } catch (err) {
+        // If any error occurs while initializing, fall back to link
+        target.innerHTML = `<div style="padding:12px 0;"><a class="btn solid" href="https://cal.com/tacticdev/30min" target="_blank" rel="noopener">Book a call</a></div>`;
+      }
+    };
+
+    s.onerror = function () {
+      clearTimeout(fallbackTimeout);
+      target.innerHTML = `<div style="padding:12px 0;"><a class="btn solid" href="https://cal.com/tacticdev/30min" target="_blank" rel="noopener">Book a call</a></div>`;
+    };
+
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>

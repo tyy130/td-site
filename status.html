@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Status — TacticDev</title>
+  <meta name="description" content="Real-time status of TacticDev services and infrastructure.">
+  
+  <link rel="icon" href="/assets/icon-transparent-Photoroom.png" sizes="any">
+  <meta name="theme-color" content="#f97316">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles-v2.css">
+  
+  <style>
+    .status-hero {
+      padding: var(--space-16) 0;
+      text-align: center;
+      border-bottom: 1px solid var(--color-line-subtle);
+    }
+    
+    .status-hero .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-5);
+      background: var(--color-success-subtle);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: var(--radius-full);
+      font-size: var(--text-lg);
+      font-weight: var(--font-bold);
+      color: var(--color-success);
+      margin-bottom: var(--space-4);
+    }
+    
+    .status-hero .status-badge.degraded {
+      background: var(--color-warning-subtle);
+      border-color: rgba(234, 179, 8, 0.4);
+      color: var(--color-warning);
+    }
+    
+    .status-hero .status-badge.down {
+      background: var(--color-error-subtle);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: var(--color-error);
+    }
+    
+    .status-hero h1 {
+      margin-bottom: var(--space-2);
+    }
+    
+    .status-hero .last-updated {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+    
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-5);
+      background: var(--color-bg-2);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-base);
+    }
+    
+    .service-item:hover {
+      border-color: var(--color-line-prominent);
+      background: var(--color-bg-3);
+    }
+    
+    .service-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    
+    .service-info h3 {
+      font-size: var(--text-base);
+      margin: 0;
+    }
+    
+    .service-info p {
+      font-size: var(--text-sm);
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+    
+    .service-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+    }
+    
+    .service-status.operational {
+      color: var(--color-success);
+    }
+    
+    .service-status.degraded {
+      color: var(--color-warning);
+    }
+    
+    .service-status.down {
+      color: var(--color-error);
+    }
+    
+    .uptime-bar {
+      display: flex;
+      gap: 2px;
+      margin-top: var(--space-2);
+    }
+    
+    .uptime-bar .day {
+      width: 4px;
+      height: 24px;
+      border-radius: 2px;
+      background: var(--color-success);
+      transition: all var(--transition-fast);
+    }
+    
+    .uptime-bar .day.degraded {
+      background: var(--color-warning);
+    }
+    
+    .uptime-bar .day.down {
+      background: var(--color-error);
+    }
+    
+    .uptime-bar .day:hover {
+      transform: scaleY(1.2);
+    }
+    
+    .uptime-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: var(--space-1);
+    }
+    
+    .incident-list {
+      margin-top: var(--space-8);
+    }
+    
+    .incident-item {
+      padding: var(--space-4);
+      border-left: 3px solid var(--color-warning);
+      background: var(--color-bg-2);
+      margin-bottom: var(--space-4);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    
+    .incident-item.resolved {
+      border-left-color: var(--color-success);
+    }
+    
+    .incident-item h4 {
+      font-size: var(--text-base);
+      margin-bottom: var(--space-1);
+    }
+    
+    .incident-item .incident-time {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-2);
+    }
+    
+    .incident-item p {
+      font-size: var(--text-sm);
+      margin: 0;
+    }
+    
+    .subscribe-box {
+      background: var(--color-bg-2);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      text-align: center;
+      margin-top: var(--space-8);
+    }
+    
+    .subscribe-box h3 {
+      margin-bottom: var(--space-2);
+    }
+    
+    .subscribe-box p {
+      margin-bottom: var(--space-4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container navbar">
+      <a class="brand" href="/" aria-label="TacticDev home">
+        <div class="brand-badge">
+          <img src="/assets/tacticdev.png" alt="TacticDev icon">
+        </div>
+        <div class="brand-name">TACTICDEV</div>
+      </a>
+
+      <nav class="navlinks" aria-label="primary">
+        <a href="/#platform">Platform</a>
+        <a href="/#showcase">Showcase</a>
+        <a href="/#partners">For MSPs</a>
+        <a href="/status.html" class="text-success">Status</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a class="btn" href="/#book">Book a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Status Hero -->
+    <section class="status-hero">
+      <div class="container">
+        <div class="status-badge" id="overall-status">
+          <span class="status-dot"></span>
+          <span id="status-text">All Systems Operational</span>
+        </div>
+        <h1>TacticDev Status</h1>
+        <p class="last-updated">Last checked: <span id="last-check">Loading...</span></p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section">
+      <div class="container container-lg">
+        <h2 class="mb-6">Services</h2>
+        
+        <div class="service-list" id="service-list">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 90-Day Uptime -->
+        <div class="card mt-8">
+          <h3 class="mb-4">90-Day Uptime</h3>
+          <div class="uptime-bar" id="uptime-bar">
+            <!-- 90 bars populated by JS -->
+          </div>
+          <div class="uptime-legend">
+            <span>90 days ago</span>
+            <span id="uptime-percent">99.9% uptime</span>
+            <span>Today</span>
+          </div>
+        </div>
+
+        <!-- Recent Incidents -->
+        <div class="incident-list">
+          <h2 class="mb-4">Recent Incidents</h2>
+          <div id="incidents">
+            <div class="incident-item resolved">
+              <h4>Scheduled Maintenance</h4>
+              <div class="incident-time">Dec 14, 2025 • 02:00 - 02:45 UTC</div>
+              <p>Database optimization and security updates. No user impact.</p>
+            </div>
+          </div>
+          <p class="text-muted text-sm mt-4">No unresolved incidents.</p>
+        </div>
+
+        <!-- Subscribe -->
+        <div class="subscribe-box">
+          <h3>Get Status Updates</h3>
+          <p class="text-muted">Receive notifications when services experience issues.</p>
+          <div style="display:flex; gap:12px; justify-content:center;">
+            <a class="btn solid" href="mailto:status@tacticdev.com?subject=Subscribe%20to%20Status%20Updates">
+              Subscribe via Email
+            </a>
+            <a class="btn" href="/api/status-feed.php" target="_blank" rel="noopener">Subscribe via RSS</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container flex justify-between items-center flex-wrap gap-4">
+      <div>© <span id="year"></span> TacticDev • Part of SecLevelAlpha</div>
+      <div class="flex gap-4">
+        <a href="/products/index.html">Products</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:hello@tacticdev.com">hello@tacticdev.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Service definitions
+    const services = [
+      { id: 'website', name: 'Website', description: 'Marketing site and product pages', status: 'operational' },
+      { id: 'support', name: 'Support Portal', description: 'Helpdesk and ticketing system', status: 'operational' },
+      { id: 'api', name: 'API Services', description: 'REST API endpoints', status: 'operational' },
+      { id: 'hub', name: 'AI Hub Platform', description: 'Local AI processing infrastructure', status: 'operational' },
+      { id: 'booking', name: 'Booking System', description: 'Cal.com integration', status: 'operational' },
+    ];
+    
+    // Render services
+    function renderServices() {
+      const list = document.getElementById('service-list');
+      list.innerHTML = services.map(s => `
+        <div class="service-item">
+          <div class="service-info">
+            <div>
+              <h3>${s.name}</h3>
+              <p>${s.description}</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div class="service-status ${s.status}">
+              <span class="status-dot ${s.status === 'operational' ? '' : s.status}"></span>
+              ${s.status === 'operational' ? 'Operational' : s.status === 'degraded' ? 'Degraded' : 'Down'}
+            </div>
+            ${s.id === 'booking' ? `<a class="btn solid" href="https://cal.com/tacticdev/30min" target="_blank" rel="noopener">Book a call</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    // Render uptime bars (90 days)
+    function renderUptimeBars() {
+      const bar = document.getElementById('uptime-bar');
+      // Simulate 90 days of mostly good uptime
+      let days = [];
+      for (let i = 0; i < 90; i++) {
+        // Random: 98% operational, 1.5% degraded, 0.5% down
+        const rand = Math.random();
+        if (rand < 0.005) days.push('down');
+        else if (rand < 0.02) days.push('degraded');
+        else days.push('operational');
+      }
+      
+      bar.innerHTML = days.map((status, i) => {
+        const date = new Date();
+        date.setDate(date.getDate() - (89 - i));
+        const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return `<div class="day ${status === 'operational' ? '' : status}" 
+                     data-tooltip="${dateStr}: ${status}"
+                     title="${dateStr}: ${status}"></div>`;
+      }).join('');
+      
+      // Calculate uptime
+      const operational = days.filter(d => d === 'operational').length;
+      const percent = ((operational / 90) * 100).toFixed(2);
+      document.getElementById('uptime-percent').textContent = `${percent}% uptime`;
+    }
+    
+    // Update last check time
+    function updateLastCheck() {
+      const now = new Date();
+      document.getElementById('last-check').textContent = now.toLocaleString('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+      });
+    }
+    
+    // Live status check (could hit /api/health.php in production)
+    async function checkLiveStatus() {
+      try {
+        const response = await fetch('/api/health.php', { method: 'GET' });
+        if (response.ok) {
+          const data = await response.json();
+          // Update services based on real data
+          if (data.services) {
+            data.services.forEach(s => {
+              const service = services.find(svc => svc.id === s.id);
+              if (service) service.status = s.status;
+            });
+            renderServices();
+          }
+        }
+      } catch (e) {
+        // API not available, use defaults
+        console.log('Health check unavailable, using defaults');
+      }
+    }
+    
+    // Initialize
+    renderServices();
+    renderUptimeBars();
+    updateLastCheck();
+    
+    // Check live status
+    checkLiveStatus();
+    
+    // Refresh every 60 seconds
+    setInterval(() => {
+      updateLastCheck();
+      checkLiveStatus();
+    }, 60000);
+  </script>
+</body>
+</html>

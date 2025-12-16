@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TacticDev — Experimental Dev Lab</title>
+<meta name="description" content="Rapid prototyping, automation, and AI workflows." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/normalize.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/assets/icon-transparent-Photoroom.png" sizes="any" />
+<meta name="theme-color" content="#00e5ff"/>
+<style>html{line-height:1.15}body{margin:0}</style>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="/" aria-label="tacticdev home">
+      <img class="wordmark" src="/assets/tactic-dev-logo.png" alt="tactic Dev logo" />
+    </a>
+    <nav class="navlinks" role="navigation" aria-label="primary">
+      <a class="badge" href="/products/index.html">Products</a>
+      <a class="" href="/support.html">Support</a>
+      <a class="" href="/privacy.html">Privacy</a>
+      <a class="" href="/core.html" title="Internal splash (Core)">Core</a>
+      <a class="" href="/ai.html" title="Internal splash (AI)">AI</a>
+      <a class="btn solid" href="/index.html#book" aria-label="Book a call">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2>SoftEther VPN on AWS</h2>
+    <p class="small">A lightweight, private network. We set it up on your AWS account and hand you secure access.</p>
+    <div class="card">
+      <h3>What you get</h3>
+      <ul class="list">
+        <li>Hardened EC2 with SoftEther + UFW rules</li>
+        <li>Admin credential handoff + client profiles</li>
+        <li>Startup checks and watchdog service</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pricing</h3>
+      <table>
+        <tr><th>Tier</th><th>Includes</th><th>One-time</th><th>Monthly</th></tr>
+        <tr><td>Solo</td><td>Up to 3 devices</td><td>$199</td><td>$0 (self-manage)</td></tr>
+        <tr><td>Team</td><td>Up to 15 devices + updates</td><td>$399</td><td>$29</td></tr>
+        <tr><td>Ops</td><td>HA pair + monitoring</td><td>$799</td><td>$79</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Get Started</h3>
+      <p class="small">Book a setup call. We'll provision in your AWS and ship credentials.</p>
+      <a class="btn solid" href="/index.html#book">Book Setup</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>© <span id="y"></span> TacticDev • Part of SecLevelAlpha</div>
+    <div>
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="/support.html">Support</a> ·
+      <a href="mailto:hello@tacticdev.com">hello@tacticdev.com</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
